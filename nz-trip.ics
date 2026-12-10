@@ -1,0 +1,400 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NZ Trip//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:NZ Trip
+BEGIN:VEVENT
+UID:67643501512e190a@nz-trip
+DTSTAMP:20261210T062933Z
+DTSTART:20270113T193000Z
+DTEND:20270113T213500Z
+SUMMARY:QF 730 Adelaide → Sydney
+LOCATION:Adelaide Airport T1
+DESCRIPTION:Booked. Arrives Sydney 8:25am (Sydney time). From your NZ Trip
+  app.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:QF 730 Adelaide → Sydney
+TRIGGER;VALUE=DATE-TIME:20270113T093000Z
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:QF 730 Adelaide → Sydney
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f620e03e45d6e549@nz-trip
+DTSTAMP:20261210T062933Z
+DTSTART:20270113T232000Z
+DTEND:20270114T022500Z
+SUMMARY:QF 137 Sydney → Christchurch
+LOCATION:Sydney T1
+DESCRIPTION:Booked. Lands in Christchurch at 3:25pm NZ time. From your NZ 
+ Trip app.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:QF 137 Sydney → Christchurch
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:beb13932ed8ab01a@nz-trip
+DTSTAMP:20261210T062933Z
+DTSTART:20270115T003000Z
+DTEND:20270115T013000Z
+SUMMARY:Check in for Whale Watch (2:00pm departure)
+LOCATION:1 Whaleway Station Rd\, Kaikōura
+DESCRIPTION:Booked. Check-in closes 5 minutes before departure. Back about
+  4:45pm. From your NZ Trip app.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Check in for Whale Watch (2:00pm departure)
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:df81c1e0c9782bfb@nz-trip
+DTSTAMP:20261210T062933Z
+DTSTART:20270115T164500Z
+DTEND:20270115T191500Z
+SUMMARY:Early start: Albatross Encounter (6:00am tour)
+LOCATION:Dolphin Encounter\, 96 Esplanade\, Kaikōura
+DESCRIPTION:Booked. The first tour of the day has the softest light and th
+ e calmest sea. From your NZ Trip app.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Early start: Albatross Encounter (6:00am tour)
+TRIGGER;VALUE=DATE-TIME:20270115T070000Z
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Early start: Albatross Encounter (6:00am tour)
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:5bf41fc1e7e504c4@nz-trip
+DTSTAMP:20261210T062933Z
+DTSTART:20270116T163000Z
+DTEND:20270116T183000Z
+SUMMARY:Early start: Shag Point at sunrise – penguins heading out to sea
+LOCATION:Shag Point / Matakaea – 17 min from the holiday park\, leave by
+  5:10am
+DESCRIPTION:First light 5:34am\, sunrise 6:10am. Birds leave in a short bu
+ rst around dawn and go straight into the water\, so this is the weaker wi
+ ndow: dim light\, and you’re shooting into the sunrise – go for silho
+ uettes and rim light at ISO 3200–6400. From your NZ Trip app.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Early start: Shag Point at sunrise – penguins heading out to
+  sea
+TRIGGER;VALUE=DATE-TIME:20270116T070000Z
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Early start: Shag Point at sunrise – penguins heading out to
+  sea
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:edef794ebf43474a@nz-trip
+DTSTAMP:20261210T062933Z
+DTSTART:20270117T060000Z
+DTEND:20270117T073000Z
+SUMMARY:The OPERA – twilight tour (90 min)
+LOCATION:45 Pakihau Rd\, Harington Point – check in by 6:45pm
+DESCRIPTION:Booked and paid (NZ$78.91)\, moved from Tue 19 to tonight. Abo
+ ut 2 km on uneven ground with 100+ steps through trenches to hides at eye
+  level – your closest penguin views of the trip. Bring warm\, waterproo
+ f layers. Orca come into Otago Harbour past Harington Point some summers\
+ , so scan the harbour mouth while you wait. From your NZ Trip app.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:The OPERA – twilight tour (90 min)
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:086471029e72da1a@nz-trip
+DTSTAMP:20261210T062933Z
+DTSTART:20270117T164500Z
+DTEND:20270117T213000Z
+SUMMARY:Early start: Sunrise session\, Sandfly Bay
+LOCATION:Sandfly Bay\, end of Seal Point Rd (open section only)
+DESCRIPTION:Leave the campground by 5:10am – 13 minutes’ drive\, then 
+ about 20 minutes across the farmland and down the dune. Sunrise 6:11am\, 
+ low tide 5:38am. The beach faces south: the sun comes up over the sea on 
+ your left\, so face the dunes for front light on animals resting up there
+ . Your one Sandfly morning: mostly young males in mid-January – one obs
+ erver counted 35+ sea lions here in February 2025. From your NZ Trip app.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Early start: Sunrise session\, Sandfly Bay
+TRIGGER;VALUE=DATE-TIME:20270117T070000Z
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Early start: Sunrise session\, Sandfly Bay
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:44d28de8df6a075f@nz-trip
+DTSTAMP:20261210T062933Z
+DTSTART:20270118T164000Z
+DTEND:20270118T194500Z
+SUMMARY:Early start: Sunrise session – mothers and new pups\, Smaills Be
+ ach & Tomahawk Beach
+LOCATION:Smaills Beach & Tomahawk Beach\, Tomahawk Rd (~20 min from Portob
+ ello over Highcliff Rd)
+DESCRIPTION:Check out and leave the campground by 5:15am. Highcliff Road i
+ s narrow and winding and sea lions cross Tomahawk Road\, so take it slowl
+ y. Sunrise 6:12am\, low tide about 6:40am on the open coast. This is Dune
+ din’s summer beach for sea lion mothers: pups are born from late Decemb
+ er\, the New Zealand Sea Lion Trust has volunteers on site from mid-Decem
+ ber\, and in a busy season DOC closes the creek track – follow their si
+ gns and keep 20 m away. New pups hide in the lupin and flax behind the be
+ ach while mum is at sea\, so scan the dune edge and the creek mouth from 
+ the sand instead of going in. The beach faces south-east and the sun rise
+ s over the sea\, so shoot from the waterline back towards the dunes for f
+ ront light. If Smaills is quiet\, walk west onto Tomahawk Beach. From you
+ r NZ Trip app.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Early start: Sunrise session – mothers and new pups\, Smaill
+ s Beach & Tomahawk Beach
+TRIGGER;VALUE=DATE-TIME:20270118T070000Z
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Early start: Sunrise session – mothers and new pups\, Smaill
+ s Beach & Tomahawk Beach
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:5b55f33853f7501b@nz-trip
+DTSTAMP:20261210T062933Z
+DTSTART:20270119T164000Z
+DTEND:20270119T174000Z
+SUMMARY:Early start: Drive to Cannibal Bay
+LOCATION:Newhaven → Owaka → Cannibal Bay Rd (~35 min\, the last 8 km g
+ ravel)
+DESCRIPTION:Leave the park by 5:40am so you’re on the sand for first lig
+ ht. From your NZ Trip app.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Early start: Drive to Cannibal Bay
+TRIGGER;VALUE=DATE-TIME:20270119T070000Z
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Early start: Drive to Cannibal Bay
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:8646f1dec5e10024@nz-trip
+DTSTAMP:20261210T062933Z
+DTSTART:20270120T171500Z
+DTEND:20270120T183000Z
+SUMMARY:Early start: Shark Experience cage dive (departs 7:00am\, full day
+ )
+LOCATION:64 Gore St\, Bluff
+DESCRIPTION:Head to the dive office at 6:15am. Booked and paid\, moved fro
+ m Fri 22 to today\, with Friday as your weather back-up. A light lunch\, 
+ tea and coffee are included on board. Bring your dive card or logbook\, t
+ ogs\, a towel\, warm layers\, polarised sunglasses and seasickness tablet
+ s (take them before you leave). Weather updates come by text. The return 
+ time varies with conditions. From your NZ Trip app.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Early start: Shark Experience cage dive (departs 7:00am\, full
+  day)
+TRIGGER;VALUE=DATE-TIME:20270120T070000Z
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Early start: Shark Experience cage dive (departs 7:00am\, full
+  day)
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:24ec6ac63bc6d4d4@nz-trip
+DTSTAMP:20261210T062933Z
+DTSTART:20270122T164000Z
+DTEND:20270122T194500Z
+SUMMARY:Early start: Sunrise with the mothers and pups\, Smaills Beach & T
+ omahawk Beach
+LOCATION:Smaills Beach & Tomahawk Beach\, Tomahawk Rd (~20 min from Portob
+ ello over Highcliff Rd)
+DESCRIPTION:Leave by 5:15am. Sunrise 6:17am over the sea\, on a falling ti
+ de (low about 10:15am on the open coast)\, so the beach widens as the lig
+ ht comes up. Pups are born through January\, so there may be new ones sin
+ ce Tuesday. Shoot from the waterline back towards the dunes for front lig
+ ht\, and keep 20 m away. From your NZ Trip app.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Early start: Sunrise with the mothers and pups\, Smaills Beach
+  & Tomahawk Beach
+TRIGGER;VALUE=DATE-TIME:20270122T070000Z
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Early start: Sunrise with the mothers and pups\, Smaills Beach
+  & Tomahawk Beach
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:754b8b6d82fdcc4e@nz-trip
+DTSTAMP:20261210T062933Z
+DTSTART:20270123T164500Z
+DTEND:20270123T194500Z
+SUMMARY:Early start: Sandfly Bay at sunrise
+LOCATION:Sandfly Bay\, end of Seal Point Rd (open section only)
+DESCRIPTION:Leave Portobello by 5:10am. Young males on the sand and in the
+  dunes\, with the sun coming up over the sea on your left – face the du
+ nes for front light. Optional if you pick the penguins today\; the start 
+ of the day if you pick the sea lions. From your NZ Trip app.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Early start: Sandfly Bay at sunrise
+TRIGGER;VALUE=DATE-TIME:20270123T070000Z
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Early start: Sandfly Bay at sunrise
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:a27e434d46d3755e@nz-trip
+DTSTAMP:20261210T062933Z
+DTSTART:20270124T164500Z
+DTEND:20270124T191500Z
+SUMMARY:Early start: Smaills at sunrise – mothers and pups
+LOCATION:Smaills Beach & Tomahawk Beach\, Tomahawk Rd (~20 min from Portob
+ ello over Highcliff Rd)
+DESCRIPTION:Leave by 5:25am. Sunrise 6:20am\, just after high tide (about 
+ 5:50am on the open coast)\, so the beach widens as the light comes up. Yo
+ ur last sea lion session: shoot from the waterline back towards the dunes
+  for front light\, and keep 20 m away. Back at Portobello by about 8:45am
+ . From your NZ Trip app.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Early start: Smaills at sunrise – mothers and pups
+TRIGGER;VALUE=DATE-TIME:20270124T070000Z
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Early start: Smaills at sunrise – mothers and pups
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f326b5aa9036cc43@nz-trip
+DTSTAMP:20261210T062933Z
+DTSTART:20270125T164500Z
+DTEND:20270125T183000Z
+SUMMARY:Optional early start: Shag Point at sunrise – penguins heading o
+ ut to sea
+LOCATION:Shag Point / Matakaea – 17 min from the holiday park\, leave by
+  5:25am
+DESCRIPTION:Optional. First light about 5:45am\, sunrise 6:23am. Birds lea
+ ve in a short burst around dawn\, so it’s dim and you’re shooting int
+ o the sunrise: silhouettes and rim light at ISO 3200–6400. Sleep in if 
+ you’re tired – the afternoon and evening are the better windows. From
+  your NZ Trip app.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Optional early start: Shag Point at sunrise – penguins headi
+ ng out to sea
+TRIGGER;VALUE=DATE-TIME:20270125T070000Z
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Optional early start: Shag Point at sunrise – penguins headi
+ ng out to sea
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d944c7977160b541@nz-trip
+DTSTAMP:20261210T062933Z
+DTSTART:20270126T164500Z
+DTEND:20270126T183000Z
+SUMMARY:Optional early start: Shag Point at sunrise – one last dawn
+LOCATION:Shag Point / Matakaea – 17 min from the holiday park\, leave by
+  5:25am
+DESCRIPTION:Optional. Sunrise 6:24am. Sleep in if you’re tired – tonig
+ ht’s Bushy Beach session matters more. From your NZ Trip app.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Optional early start: Shag Point at sunrise – one last dawn
+TRIGGER;VALUE=DATE-TIME:20270126T070000Z
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Optional early start: Shag Point at sunrise – one last dawn
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ccb0ff9b09f17249@nz-trip
+DTSTAMP:20261210T062933Z
+DTSTART:20270128T170000Z
+DTEND:20270128T181500Z
+SUMMARY:Optional early start: a last walk to the river mouth
+LOCATION:Walkway from the camp
+DESCRIPTION:Sunrise 6:25am on a low tide\, so the birds are spread far out
+  on the flats – more a farewell walk than a photo session. From your NZ
+  Trip app.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Optional early start: a last walk to the river mouth
+TRIGGER;VALUE=DATE-TIME:20270128T070000Z
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Optional early start: a last walk to the river mouth
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:c8d6e7e89ba91044@nz-trip
+DTSTAMP:20261210T062933Z
+DTSTART:20270129T003000Z
+DTEND:20270129T035000Z
+SUMMARY:QF 192 Christchurch → Sydney
+LOCATION:Christchurch Airport\, international terminal
+DESCRIPTION:Booked\, with points. Check-in closes 60 minutes before depart
+ ure (12:30pm)\, so aim to be at the airport by about 11:30am. Lands in Sy
+ dney at 3:05pm\, Terminal 1. From your NZ Trip app.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:QF 192 Christchurch → Sydney
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:d1ceda9fdfcf2b00@nz-trip
+DTSTAMP:20261210T062933Z
+DTSTART:20270129T054500Z
+DTEND:20270129T075000Z
+SUMMARY:QF 741 Sydney → Adelaide
+LOCATION:Sydney Terminal 3 (domestic)
+DESCRIPTION:Booked. You have 1 h 40 min in Sydney to clear immigration and
+  customs at Terminal 1 and move to Terminal 3. Lands in Adelaide at 6:25p
+ m. From your NZ Trip app.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:QF 741 Sydney → Adelaide
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

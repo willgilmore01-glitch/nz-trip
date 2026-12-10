@@ -1,5 +1,5 @@
-// NZ Trip – keeps the app working with no signal. Build 202612101731
-const V = 'nz-trip-files-202612101731', IMG = 'nz-trip-photos-v2';
+// NZ Trip – keeps the app working with no signal. Build 202612101915
+const V = 'nz-trip-files-202612101915', IMG = 'nz-trip-photos-v2';
 const CORE = ['./', './index.html', './data.json', './detail.json', './manifest.webmanifest', './nz-trip.ics', './photos.json', './icon-180.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE.map(u => new Request(u, {cache: 'reload'})))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => /^nz-trip-/.test(k) && k !== V && k !== IMG).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

@@ -1132,6 +1132,11 @@ html.night .me .dot{border-color:#e8eef5}
 .gopill{position:absolute;top:12px;left:12px;right:84px;max-width:340px;width:max-content;z-index:8;padding:8px 13px 9px;border-radius:14px;background:var(--paper);color:var(--ink);box-shadow:var(--shadow);font:600 15px/1.3 Lora,Georgia,serif;pointer-events:none}
 .gopill[hidden]{display:none}
 .gopill small{display:block;margin-top:1px;font-weight:400;font-size:13px;color:var(--muted)}
+#recb{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}#recb svg{width:20px;height:20px}#recb small{font:700 7.5px/1 Lora;letter-spacing:.02em;margin-top:1px}
+.ctl #recb .rd{fill:#d3301b}.ctl #recb.on{background:#d3301b;color:#fff}.ctl #recb.on .rd{fill:#fff;animation:recp 1.6s ease-in-out infinite}
+.recdot{display:inline-block;width:9px;height:9px;margin-right:7px;border-radius:50%;background:#d3301b;vertical-align:1px;animation:recp 1.6s ease-in-out infinite}
+@keyframes recp{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.ctl #recb.on .rd,.recdot{animation:none}}
 
 @media (prefers-reduced-motion:reduce){.me .dot::after{animation:none;display:none}}
 </style>
@@ -4055,6 +4060,11 @@ document.getElementById('zall').addEventListener('click', clearDay);
 // the map follows you smoothly, the screen stays on while following, and a pill shows your speed and the distance to tonight's camp ----------
 (() => {
   const btn = document.getElementById('zloc'); if (!btn) return;
+  // inside the NZ Trip iPhone app, iOS gives the positions (and keeps recording in the background); in a browser, the web's own location
+  const NAT = !!(window.NZ_NATIVE && window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.nz);
+  const post = m => { try { window.webkit.messageHandlers.nz.postMessage(m); } catch (e) {} };
+  const NN = window.nzNative = window.nzNative || {};
+  let REC = false, recKm = null, recBtn = null;
   const me = document.createElement('div'); me.className = 'me'; me.hidden = true;
   me.innerHTML = '<span class="acc"></span><span class="hd"></span><span class="dot"></span>';
   wrap.appendChild(me);
@@ -4119,6 +4129,9 @@ document.getElementById('zall').addEventListener('click', clearDay);
     return {m, camp};
   }
   function paintPill() {
+    if (REC && !(fix && follow && inNZ(fix))) {
+      pill.innerHTML = `<b><i class="recdot"></i>Recording your route</b>${recKm != null ? `<small>${recKm < 10 ? recKm.toFixed(1) : Math.round(recKm)} km today</small>` : ''}`; pill.hidden = false; return;
+    }
     if (!fix || !follow || !inNZ(fix)) { pill.hidden = true; return; }
     const kmh = fix.spd != null && fix.spd > 1.5 ? Math.round(fix.spd * 3.6) : null, g = toGo(fix);
     let main = '', sub = '';
@@ -4128,24 +4141,35 @@ document.getElementById('zall').addEventListener('click', clearDay);
       sub = `${kmh != null ? kmh + ' km/h · ' : ''}arrive about ${nzClock(Date.now() + g.m / (75 / 3.6) * 1000)}`;
     } else if (g) { main = `Nearly at ${g.camp || 'tonight’s camp'}`; sub = kmh != null ? kmh + ' km/h' : ''; }
     else if (kmh != null) { main = `${kmh} km/h`; }
+    if (REC) sub = sub ? sub + ' · recording' : 'Recording your route';
     if (!main) { pill.hidden = true; return; }
     pill.innerHTML = `<b>${esc(main)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}`; pill.hidden = false;
   }
 
-  // ---- where you've been today, as a thin blue line ----
-  const trailKey = () => { const d = nzTripDay(Date.now()); return d == null ? null : 'nzTrail-' + d; };
-  let tr = [];
-  try { const k = trailKey(); if (k) tr = JSON.parse(localStorage.getItem(k) || '[]'); } catch (e) { tr = []; }
-  const drawTrail = () => { trail.setAttribute('d', tr.length > 1 ? pathD(tr) : ''); };
-  drawTrail();
-  function addTrail(f) {
-    const k = trailKey(); if (!k || f.acc > 50 || !inNZ(f)) return;
-    const p = [+f.lon.toFixed(5), +f.lat.toFixed(5)];
-    if (tr.length && hav(tr[tr.length - 1], p) < 25) return;
-    tr.push(p); if (tr.length > 5000) tr.splice(0, tr.length - 5000);
-    try { localStorage.setItem(k, JSON.stringify(tr)); } catch (e) {}
-    drawTrail();
+  // ---- where you've been, as a thin blue line: the day you're looking at, or the whole trip on the overview ----
+  const TR = {};
+  const dayLine = d => { if (!TR[d]) { try { TR[d] = JSON.parse(localStorage.getItem('nzTrail-' + d) || '[]') || []; } catch (e) { TR[d] = []; } } return TR[d]; };
+  let lastSel = Symbol(), syncT = 0;
+  try { syncT = +localStorage.getItem('nzSyncT') || 0; } catch (e) {}
+  function drawTrail() {
+    const days = sel == null ? Array.from({length: 16}, (_, i) => 14 + i) : [sel];
+    trail.setAttribute('d', days.map(d => { const L = dayLine(d); return L.length > 1 ? pathD(L) : ''; }).join(''));
+    lastSel = sel;
   }
+  setInterval(() => { if (sel !== lastSel) drawTrail(); }, 600);
+  function addPt(f, noDraw) {
+    const t = f.t || Date.now();
+    if (t > syncT) { syncT = t; try { localStorage.setItem('nzSyncT', String(syncT)); } catch (e) {} }
+    const d = nzTripDay(t); if (d == null || !(f.acc <= 50) || !inNZ(f)) return false;
+    const L = dayLine(d), p = [+f.lon.toFixed(5), +f.lat.toFixed(5)];
+    if (L.length && hav(L[L.length - 1], p) < 25) return false;
+    L.push(p); if (L.length > 8000) L.splice(0, L.length - 8000);
+    try { localStorage.setItem('nzTrail-' + d, JSON.stringify(L)); } catch (e) {}
+    if (!noDraw) drawTrail();
+    return true;
+  }
+  const addTrail = f => { if (!NAT) addPt(f); };
+  drawTrail();
 
   // ---- every frame: glide the dot, turn the beam, keep the map on you ----
   function place(now) {
@@ -4181,16 +4205,14 @@ document.getElementById('zall').addEventListener('click', clearDay);
     myAnimAt = performance.now(); animateTo({k, x: W / 2 - k * X, y: H / 2 - k * Y}, 550);
   }
   function stop() {
-    if (watch != null) navigator.geolocation.clearWatch(watch);
+    if (watch != null) { if (NAT) post({cmd: 'watch', on: false}); else navigator.geolocation.clearWatch(watch); }
     watch = null; fix = null; from = to = cur = null; follow = false; me.hidden = true; pill.hidden = true; btn.classList.remove('wait');
-    cancelAnimationFrame(raf); raf = 0; last = ''; hdShown = null; setBtn(); awake(false);
+    cancelAnimationFrame(raf); raf = 0; last = ''; hdShown = null; setBtn(); awake(false); if (REC) paintPill();
     try { localStorage.removeItem('nzLoc'); } catch (e) {}
   }
-  function start(quiet) {
-    if (!('geolocation' in navigator)) { toast('This browser can’t share your location.', 4000); return; }
-    btn.classList.add('wait'); follow = !quiet; if (follow) awake(true);
-    watch = navigator.geolocation.watchPosition(pos => {
-      const c = pos.coords, first = !fix, now = performance.now();
+  let startQuiet = false;
+  function onFix(c) {
+      const quiet = startQuiet, first = !fix, now = performance.now();
       fix = {lat: c.latitude, lon: c.longitude, acc: c.accuracy || 30, spd: (c.speed != null && !isNaN(c.speed)) ? c.speed : null,
              hd: (c.heading != null && !isNaN(c.heading)) ? Math.round(c.heading) : null};
       from = cur ? {lon: cur.lon, lat: cur.lat} : {lon: fix.lon, lat: fix.lat};
@@ -4202,7 +4224,12 @@ document.getElementById('zall').addEventListener('click', clearDay);
       addTrail(fix); paintPill();
       if (!inNZ(fix)) { if (first && !quiet) toast('You’re not in New Zealand yet – your blue dot will show up on the map once you land.', 5000); return; }
       if (follow && first) centre(true);
-    }, err => {
+  }
+  function start(quiet) {
+    startQuiet = quiet; btn.classList.add('wait'); follow = !quiet; if (follow) awake(true);
+    if (NAT) { watch = 'native'; post({cmd: 'watch', on: true}); setBtn(); return; }
+    if (!('geolocation' in navigator)) { btn.classList.remove('wait'); toast('This browser can’t share your location.', 4000); return; }
+    watch = navigator.geolocation.watchPosition(pos => onFix(pos.coords), err => {
       const denied = err.code === 1;
       if (!denied) {   // lost the signal for a moment (a valley, a tunnel): keep watching, the dot comes back by itself
         if (!fix) { btn.classList.remove('wait'); if (!quiet) toast('Still looking for you – try again with a clear view of the sky.', 5000); }
@@ -4223,12 +4250,44 @@ document.getElementById('zall').addEventListener('click', clearDay);
     if (!follow) { follow = true; setBtn(); awake(true); paintPill(); if (inNZ(fix)) centre(t.k < fitAllK * 8); return; }
     stop();
   });
+  // ---- the iPhone app: positions, background recording, status ----
+  if (NAT) {
+    const toC = f => ({latitude: f.lat, longitude: f.lon, accuracy: f.acc, speed: f.spd, heading: f.hd});
+    NN.fix = f => { if (!f || typeof f.lat !== 'number') return; addPt(f); if (watch != null) onFix(toC(f)); };
+    NN.backlog = arr => { if (!Array.isArray(arr)) return; let n = 0; for (const f of arr) if (f && typeof f.lat === 'number' && addPt(f, true)) n++; if (n) drawTrail(); };
+    NN.status = st => {
+      st = st || {}; REC = !!st.rec; recKm = typeof st.km === 'number' ? st.km : null;
+      if (recBtn) { recBtn.classList.toggle('on', REC); recBtn.setAttribute('aria-pressed', String(REC)); recBtn.setAttribute('aria-label', REC ? 'Recording your route – tap to stop' : 'Record your route'); }
+      if (st.auth === 'denied' || st.auth === 'restricted') {
+        if (watch != null || REC) toast('Location is off for NZ Trip. Open Settings › Apps › NZ Trip › Location and choose While Using the App or Always.', 8000);
+        if (watch != null) stop();
+      }
+      paintPill();
+    };
+    const hello = () => post({cmd: 'hello', since: syncT});
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') hello(); });
+    hello();
+    recBtn = document.createElement('button'); recBtn.type = 'button'; recBtn.id = 'recb'; recBtn.setAttribute('aria-pressed', 'false'); recBtn.setAttribute('aria-label', 'Record your route');
+    recBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="currentColor" class="rd"/></svg><small>Rec</small>';
+    recBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      if (!REC) {
+        post({cmd: 'record', on: true});
+        if (watch == null) start(false);
+        toast('Recording your route. It keeps going with the screen locked or the phone in your pocket, until you tap Rec again or swipe NZ Trip away. The blue pill at the top of the screen shows it’s on.', 9000);
+      } else {
+        post({cmd: 'record', on: false});
+        toast('Stopped recording. Your line stays on the map.', 3500);
+      }
+    });
+    setTimeout(() => { const ctl = document.querySelector('.ctl'); if (ctl) ctl.appendChild(recBtn); }, 0);
+  }
   // moving the map yourself stops following (the dot stays)
   wrap.addEventListener('pointerdown', e => { if (follow && !e.target.closest('.ctl, .card, .toast, .gopill')) { follow = false; setBtn(); awake(false); paintPill(); } }, {passive: true});
   // the compass needs a tap on iPhone: the first tap anywhere turns it on when location is already running
   document.addEventListener('click', () => { if (watch != null && !cmpOn) askCompass(); }, {capture: true});
   // turned on last time → start again quietly (no jump, no messages)
-  try { if (localStorage.getItem('nzLoc') === '1' && !framed) { start(true); listenCompass(); } } catch (e) {}
+  try { if (localStorage.getItem('nzLoc') === '1' && (!framed || NAT)) { start(true); listenCompass(); } } catch (e) {}
 })();
 
 document.addEventListener('keydown', e => {
@@ -4276,8 +4335,16 @@ function snack(msg, undo) {
 const FKIMG = 'nz-trip-photos-v2', FKFILES = ['./', './index.html', './data.json', './detail.json'];
 const FK = {st: NZ_APP ? 'check' : 'web', files: false, have: 0, total: 0, done: 0, todo: 0, missing: [], err: ''};
 let FKLIST = null;
+const NZNAT = () => !!(window.NZ_NATIVE && window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.nz);
+(window.nzNative = window.nzNative || {}).photos = p => {
+  p = p || {}; FK.files = true; FK.total = +p.total || 0; FK.have = +p.have || 0; FK.done = +p.done || 0; FK.todo = +p.todo || 0;
+  FK.st = p.saving ? 'saving' : FK.have >= FK.total ? 'ok' : 'missing';
+  if (!p.saving && p.fails) FK.err = 'Some photos didn’t download – try again on a better connection.'; else if (FK.st === 'ok') FK.err = '';
+  fkPaint();
+};
 async function fkCheck() {
   if (!NZ_APP || FK.st === 'saving') return;
+  if (NZNAT()) { try { if (!FKLIST) FKLIST = await fetch('photos.json').then(r => r.json()); } catch (_) { FKLIST = []; } window.webkit.messageHandlers.nz.postMessage({cmd: 'photos', list: FKLIST}); return; }
   if (!('caches' in window)) { FK.st = 'nocache'; fkPaint(); return; }
   try {
     if (!FKLIST) FKLIST = await fetch('photos.json').then(r => r.json());
@@ -4297,6 +4364,7 @@ async function fkCheck() {
 async function fkSave() {
   if (!NZ_APP || FK.st === 'saving') return;
   if (navigator.onLine === false) { FK.err = 'No signal right now – connect to wifi or mobile data, then tap Save again.'; fkPaint(); return; }
+  if (NZNAT()) { try { if (!FKLIST) FKLIST = await fetch('photos.json').then(r => r.json()); } catch (_) { FKLIST = []; } FK.st = 'saving'; FK.err = ''; fkPaint(); window.webkit.messageHandlers.nz.postMessage({cmd: 'savePhotos', list: FKLIST}); return; }
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (_) {}
   FK.st = 'saving'; FK.err = ''; FK.done = 0; FK.todo = 0; fkPaint();
   let fails = 0;
@@ -4324,7 +4392,7 @@ async function fkSave() {
 const CALIC = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 12.6v3.2l2 1.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
 const OKIC = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="m7.5 12.4 3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function fkStatusHTML() {
-  if (FK.st === 'web') return `<p class="fkl">Open the NZ Trip app on your phone to check everything is saved for no signal, and to add your early starts to Calendar.</p>`;
+  if (FK.st === 'web') return `<p class="fkl">Open the <a href="https://willgilmore01-glitch.github.io/nz-trip/" target="_blank" rel="noopener">NZ Trip phone app</a> in Safari on your phone and add it to your Home Screen. It saves everything for no signal, shows you moving on the map, and adds your early starts to Calendar.</p>`;
   if (FK.st === 'nocache') return `<p class="fkl">This browser can’t save the app for offline use – open NZ Trip from your Home Screen.</p>`;
   if (FK.st === 'check') return `<p class="fkl">Checking what’s saved on this phone…</p>`;
   if (FK.st === 'saving') {
@@ -4351,7 +4419,9 @@ function fkPaint() {
   document.querySelectorAll('.fkbox').forEach(el => { el.outerHTML = fkBoxHTML(); });
   document.querySelectorAll('.fkslot').forEach(el => { el.innerHTML = fkWarnHTML(); });
 }
-if (NZ_APP && 'serviceWorker' in navigator && location.protocol !== 'file:') {
+if (NZ_APP && NZNAT()) {
+  setTimeout(fkCheck, 700);
+} else if (NZ_APP && 'serviceWorker' in navigator && location.protocol !== 'file:') {
   navigator.serviceWorker.ready.then(() => { setTimeout(fkCheck, 1200); setTimeout(fkCheck, 25000); }).catch(() => { FK.st = 'missing'; fkPaint(); });
   window.addEventListener('online', () => setTimeout(fkCheck, 1500));
 } else if (NZ_APP) { FK.st = 'nocache'; }
@@ -4716,7 +4786,7 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.ser
   var home = navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
   var shut = false; try { shut = localStorage.getItem('nzA2hs') === '1'; } catch (e) {}
   var el = document.getElementById('a2hs');
-  if (ios && !home && !shut) el.hidden = false;
+  if (ios && !home && !shut && !window.NZ_NATIVE) el.hidden = false;
   el.querySelector('button').addEventListener('click', function () { el.hidden = true; try { localStorage.setItem('nzA2hs', '1'); } catch (e) {} });
 })();
 </script>
